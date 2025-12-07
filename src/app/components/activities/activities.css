@@ -1,0 +1,133 @@
+/* --- 1. GLOBAL & FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Applies to the component itself */
+:host {
+    display: block;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    /* Deep Red Gradient Background */
+    background: linear-gradient(to bottom, #701C1A, #070709);
+}
+
+/* --- 2. LAYOUT & TEXT --- */
+.main-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.main-container h2 {
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+/* --- 3. FILTER BUTTONS --- */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgb(190, 169, 169);
+    color: rgb(190, 169, 169);
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    color: #e77e29;
+    border-color: #e77e29;
+    transform: translateY(-2px);
+}
+
+/* The Active State (Triggered by Angular [class.active]) */
+.filter-btn.active {
+    background-color: #e77e29;
+    color: #fff;
+    border-color: #e77e29;
+    box-shadow: 0 0 15px rgba(231, 126, 41, 0.4);
+}
+
+/* --- 4. ACTIVITY CARDS --- */
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding-bottom: 4rem;
+}
+
+.activity-card {
+    background: rgba(255, 255, 255, 0.05); /* Glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    border-color: #e77e29;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.activity-card h3 {
+    color: #fff;
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+
+.activity-card p {
+    color: rgb(190, 169, 169);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --- 5. LINKS & BADGES --- */
+.card-link {
+    text-decoration: none;
+    color: #e77e29;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap 0.2s;
+}
+
+.card-link:hover {
+    gap: 10px;
+    color: #fff;
+}
+
+.card-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Specific Badge Colors */
+.badge-prelim { background: rgba(52, 152, 219, 0.2); color: #3498db; border: 1px solid #3498db; }
+.badge-midterm { background: rgba(241, 196, 15, 0.2); color: #f1c40f; border: 1px solid #f1c40f; }
+.badge-final { background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c; }
+
+/* --- 6. RESPONSIVE --- */
+@media (max-width: 768px) {
+    .filter-container {
+        gap: 0.5rem;
+    }
+}
